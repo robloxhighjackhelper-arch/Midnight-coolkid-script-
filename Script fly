@@ -1,0 +1,111 @@
+-- Coolkid-style Universal Script Recreation (2025–2026 edition)
+-- Black background + red lines/accent
+
+local Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua'))()
+local Window = Library.CreateLib("Universal | Redline Edition", "DarkTheme")
+
+-- ────────────────────────────────────────────────
+--  ██████╗ ██████╗  ██████╗ ██╗     ██╗  ██╗██╗██████╗ 
+-- ██╔════╝██╔═══██╗██╔═══██╗██║     ██║ ██╔╝██║██╔══██╗
+-- ██║     ██║   ██║██║   ██║██║     █████╔╝ ██║██████╔╝
+-- ██║     ██║   ██║██║   ██║██║     ██╔═██╗ ██║██╔══██╗
+-- ╚██████╗╚██████╔╝╚██████╔╝███████╗██║  ██╗██║██║  ██║
+--  ╚═════╝ ╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝
+-- ────────────────────────────────────────────────
+
+local Main = Window:NewTab("Main")
+local MainSection = Main:NewSection("Main Features")
+
+MainSection:NewButton("Infinite Jump", "Press space to jump infinitely", function()
+    local InfiniteJumpEnabled = true
+    game:GetService("UserInputService").JumpRequest:connect(function()
+        if InfiniteJumpEnabled then
+            game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")
+        end
+    end)
+    
+    -- toggle button style
+    local tog = false
+    MainSection:NewToggle("Infinite Jump", "Toggle on/off", function(state)
+        InfiniteJumpEnabled = state
+        tog = state
+    end)
+end)
+
+MainSection:NewSlider("WalkSpeed", "Changes how fast you walk", 500, 16, function(s)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+MainSection:NewSlider("JumpPower", "Changes how high you jump", 300, 50, function(s)
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = s
+end)
+
+MainSection:NewButton("Reset Character", "", function()
+    game.Players.LocalPlayer.Character:BreakJoints()
+end)
+
+-- ────────────────────────────────────────────────
+local Visuals = Window:NewTab("Visuals")
+local VisualsSection = Visuals:NewSection("ESP / Visuals")
+
+VisualsSection:NewToggle("Fullbright", "Removes all darkness", function(state)
+    if state then
+        game.Lighting.Brightness = 1
+        game.Lighting.GlobalShadows = false
+        game.Lighting.FogEnd = 9e9
+        game.Lighting.Ambient = Color3.fromRGB(255,255,255)
+    else
+        game.Lighting.Brightness = 1
+        game.Lighting.GlobalShadows = true
+        game.Lighting.FogEnd = 100000
+        game.Lighting.Ambient = Color3.fromRGB(170,170,170)
+    end
+end)
+
+VisualsSection:NewToggle("Red Neon Mode", "Makes everything kinda red-tinted", function(state)
+    if state then
+        game.Lighting.ColorShift_Top = Color3.fromRGB(255,40,40)
+        game.Lighting.ColorShift_Bottom = Color3.fromRGB(80,0,0)
+    else
+        game.Lighting.ColorShift_Top = Color3.fromRGB(0,0,0)
+        game.Lighting.ColorShift_Bottom = Color3.fromRGB(0,0,0)
+    end
+end)
+
+-- ────────────────────────────────────────────────
+local Player = Window:NewTab("Player")
+local PlayerSection = Player:NewSection("Player Mods")
+
+PlayerSection:NewButton("Fly (X to toggle)", "", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Nicuse/Fly/main/FlyV2.lua"))()
+    -- or classic fly:
+    --[[ 
+    local flySettings = { Fly = false, FlySpeed = 50 }
+    game:GetService("UserInputService").InputBegan:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.X then
+            flySettings.Fly = not flySettings.Fly
+            -- simple fly logic here or use external
+        end
+    end)
+    --]]
+end)
+
+PlayerSection:NewTextbox("Custom WalkSpeed", "Type number", function(txt)
+    local num = tonumber(txt)
+    if num then
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = num
+    end
+end)
+
+-- ────────────────────────────────────────────────
+local Teleport = Window:NewTab("Teleport")
+local TPSection = Teleport:NewSection("Quick TP (add your own places)")
+
+TPSection:NewButton("Spawn", "", function()
+    local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
+    hrp.CFrame = CFrame.new(0, 100, 0) -- change to real spawn
+end)
+
+-- You can keep adding more sections/tabs/buttons the same way
+
+print("Redline Universal loaded • black + red theme")
